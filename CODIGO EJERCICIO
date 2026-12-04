@@ -1,0 +1,32 @@
+#Trabajo autonomo 2
+#Entrevista de trabajo
+
+# 1er paso definir las variables para que el entrevistado pueda contestar
+
+nombre = input("Nombre del candidato: ")
+experiencia = int(input("Cuantos años tienes de experiencia: "))
+conocimientos_input = input("Ingresa los conocimiento separadas por(,)(ej. python, django, sql, java, ia): ")
+conocimientos = conocimientos_input.split (", ")
+
+#Lista de conocimientos que la empresa valora 
+conocimientos_validos = ["python", "django", "sql", "java", "IA"]
+cantidad = 0
+for conocimiento in conocimientos:
+    if conocimiento.strip().lower() in conocimientos_validos:
+        cantidad = cantidad+1
+
+print("Candidato:", nombre)
+print("Conocimientos_validos", cantidad)
+print("Experiencia:", experiencia)
+
+#2do paso implementar condicionales y bucles del codigo para que asi pueda determinar si es un candidato (optimo, buen, posible o no optimo) 
+#dependiendo de sus conocimiento y experiencia
+    
+if cantidad >= 3 and experiencia >=3:
+    print ("Eres un candidato optimo:",nombre)
+elif cantidad >= 2 and experiencia >= 1:
+    print ("Eres un buen candidato:",nombre)
+elif cantidad >= 1:
+    print ("Eres un posible candidato:",nombre)
+else:
+    print("No eres optimo para el trabajo, se guardara tu CV")
